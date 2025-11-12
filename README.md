@@ -1,212 +1,195 @@
 # Commercial Laundry OSHA Machine Guarding Compliance
 
-A blockchain-based industrial safety platform built on Stacks that verifies equipment guards, trains workers, documents hazards, and prevents mechanical hazard injuries in commercial laundry facilities.
-
 ## Overview
 
-Commercial laundries operate dangerous machinery including industrial washers, dryers, ironers, and folders that present serious mechanical hazards. This smart contract system provides comprehensive OSHA compliance management for machine guarding requirements under 29 CFR 1910.212, enabling:
+The Commercial Laundry OSHA Machine Guarding Compliance platform is a blockchain-based industrial safety system designed to verify equipment guards, train workers, and prevent mechanical hazard injuries in commercial laundry facilities. This smart contract solution ensures regulatory compliance, workplace safety, and comprehensive documentation of safety protocols.
 
-- Equipment guard inspection tracking
-- Worker safety training certification
-- Hazard documentation and remediation
-- Compliance audit trails
-- Injury prevention workflows
+## Purpose
 
-## Problem Statement
+Machine guarding violations represent one of the most frequently cited OSHA infractions in industrial laundries. This platform provides:
 
-Commercial laundry facilities face critical machine guarding compliance challenges:
+- **Equipment guard verification** ensuring physical safeguards are properly installed and maintained
+- **Worker training documentation** with certification tracking and renewal management
+- **Hazard documentation** for systematic risk identification and mitigation
+- **Safety compliance tracking** for regulatory inspections and audits
+- **Injury prevention** through proactive equipment monitoring and maintenance scheduling
 
-1. **Mechanical Hazards**: Nip points, rotating parts, and moving machinery present amputation risks
-2. **Inspection Gaps**: Inconsistent or incomplete guard verification processes
-3. **Training Deficiencies**: Inadequate documentation of worker safety training
-4. **Compliance Violations**: OSHA citations for missing or inadequate machine guards
-5. **Injury Risk**: Worker injuries from unguarded or improperly guarded equipment
+## Core Features
 
-## Solution
+### Equipment Guard Inspection
+- Registration of industrial laundry equipment with guard specifications
+- Scheduled and ad-hoc inspection recording
+- Guard condition assessment (operational, damaged, missing, bypassed)
+- Photo documentation and evidence linking
+- Maintenance history tracking
 
-This smart contract platform provides:
+### Employee Safety Training
+- Comprehensive training program management
+- Worker certification issuance and tracking
+- Training renewal scheduling and alerts
+- Competency verification records
+- Multi-language training accommodation
 
-- **Immutable Inspection Records**: Every equipment check recorded on-chain
-- **Training Certification**: Verifiable worker safety training completion
-- **Hazard Tracking**: Document and remediate identified safety issues
-- **Compliance Dashboard**: Real-time visibility into facility safety status
-- **Audit Trail**: Complete history for OSHA inspections and investigations
+### Hazard Documentation
+- Systematic hazard identification workflows
+- Risk assessment scoring (likelihood × severity)
+- Corrective action planning and tracking
+- Hazard abatement verification
+- Trend analysis for continuous improvement
 
-## Features
+### Compliance Reporting
+- OSHA Form 300 preparation support
+- Inspection readiness dashboards
+- Regulatory audit trail generation
+- Management safety metrics
+- Incident investigation documentation
 
-### Core Functionality
-
-- **Equipment Registration**: Initialize machinery with guard requirements
-- **Inspection Logging**: Record guard verification checks with findings
-- **Training Management**: Track worker safety training and certifications
-- **Hazard Documentation**: Flag and monitor safety issues until resolved
-- **Compliance Reporting**: Generate audit-ready documentation
-- **Remediation Tracking**: Monitor corrective action completion
-
-### Safety Features
-
-- Role-based access control (worker, supervisor, safety manager, admin)
-- Automated hazard alerting for critical issues
-- Training expiration tracking
-- Equipment lockout/tagout integration
-- Injury prevention metrics
-
-### Compliance Support
-
-- OSHA 29 CFR 1910.212 (Machine Guarding)
-- OSHA 29 CFR 1910.147 (Lockout/Tagout)
-- State workplace safety regulations
-- Industry best practices (ANSI B11 standards)
-
-## Architecture
+## Technical Architecture
 
 ### Smart Contract Components
 
-- **Equipment Registry**: Machine inventory and guard requirements
-- **Inspection Ledger**: Complete guard verification history
-- **Training Records**: Worker certification tracking
-- **Hazard Tracker**: Safety issue identification and resolution
-- **Access Control**: Permission management system
+**Data Structures:**
+- Equipment registry with machine specifications and guard requirements
+- Inspection records with condition assessments and findings
+- Training certifications with expiration tracking
+- Hazard reports with risk scores and mitigation status
+- Employee records with certification status
 
-### Data Structures
+**Access Control:**
+- Facility manager administrative privileges
+- Safety officer inspection and hazard documentation
+- Supervisor training verification authority
+- Employee read-only access to their certifications
+- External auditor compliance review access
 
-- **Equipment Records**: Machine type, guard requirements, location, status
-- **Inspection Logs**: Inspector, findings, compliance status, timestamp
-- **Training Certificates**: Worker, course type, completion date, expiration
-- **Hazard Reports**: Severity, description, remediation status
+**Core Functions:**
+- Equipment registration with guard specifications
+- Inspection recording and guard status updates
+- Training certification issuance and renewal
+- Hazard reporting and abatement tracking
+- Compliance report generation
 
 ## Use Cases
 
-### 1. Daily Equipment Inspection
-Safety supervisors perform pre-shift guard checks, recording compliance status on-chain for each machine.
+### Daily Operations
+1. Shift supervisor conducts pre-operation equipment checks
+2. Guard integrity verified and documented on-chain
+3. Any deficiencies immediately flagged for maintenance
+4. Equipment lockout/tagout if guards compromised
 
-### 2. Worker Training Certification
-New employees complete machine guarding training, with certification recorded immutably on blockchain.
+### Training Management
+1. New employee completes machine guarding safety training
+2. Supervisor certifies competency demonstration
+3. Certification recorded with expiration date
+4. Automated alerts issued 30 days before renewal
 
-### 3. Hazard Identification and Remediation
-Inspector identifies missing guard, logs hazard, maintenance remediates issue, supervisor verifies and closes.
+### Hazard Identification
+1. Worker identifies missing guard on folder machine
+2. Safety officer documents hazard with photos
+3. Maintenance team assigned corrective action
+4. Abatement verified and hazard closed
 
-### 4. OSHA Compliance Audit
-Auditors access complete inspection and training records demonstrating ongoing compliance program.
+### Regulatory Compliance
+1. OSHA inspector requests safety documentation
+2. System generates comprehensive audit trail
+3. All inspections, training, and hazards presented
+4. Facility demonstrates compliance with 29 CFR 1910.212
 
-## Technical Specifications
+## Compliance & Security
 
-- **Blockchain**: Stacks
-- **Smart Contract Language**: Clarity
-- **Token Standard**: None (compliance tracking only)
-- **Access Control**: Principal-based permissions
+### Regulatory Alignment
+- OSHA 29 CFR 1910 Subpart O (Machine Guarding)
+- ANSI Z245.1 (Commercial Laundry Equipment Safety)
+- State occupational safety and health plans
+- Workers' compensation insurer requirements
 
-## Contract Functions
+### Data Integrity
+- Immutable safety inspection records
+- Tamper-proof training certification tracking
+- Time-stamped hazard documentation
+- Cryptographic verification of inspector identity
 
-### Public Functions
-- `register-equipment`: Initialize new machinery
-- `record-inspection`: Log guard verification check
-- `certify-training`: Record worker training completion
-- `flag-hazard`: Report safety issue
-- `remediate-hazard`: Mark corrective action complete
-- `grant-access`: Assign user permissions
-- `deactivate-equipment`: Remove machine from service
+## Benefits
 
-### Read-Only Functions
-- `get-equipment-info`: Retrieve machine metadata
-- `get-inspection-history`: Query verification logs
-- `get-training-status`: Check worker certifications
-- `get-hazard-details`: View safety issue information
-- `get-access-level`: Check user permissions
-- `is-equipment-compliant`: Verify guard status
+**For Facility Operators:**
+- Reduced OSHA citation risk and penalty exposure
+- Lower workers' compensation insurance premiums
+- Improved employee retention through safety culture
+- Streamlined safety program management
 
-## Installation
+**For Safety Officers:**
+- Centralized safety documentation repository
+- Automated compliance tracking and alerting
+- Data-driven hazard trend analysis
+- Simplified audit preparation
 
-```bash
-# Clone repository
-git clone https://github.com/[username]/Commercial-laundry-osha-machine-guarding-compliance.git
+**For Employees:**
+- Transparent access to personal training records
+- Confidence in equipment safety verification
+- Recognition for safety compliance
+- Protection through documented safeguards
 
-# Navigate to project
-cd Commercial-laundry-osha-machine-guarding-compliance
+**For Regulators:**
+- Verifiable compliance documentation
+- Real-time access to safety program status
+- Efficient inspection preparation
+- Objective evaluation of safety culture
 
-# Install dependencies
-npm install
-
-# Run tests
-npm test
-```
-
-## Development
+## Getting Started
 
 ### Prerequisites
-- Clarinet CLI
-- Node.js 16+
-- Stacks wallet
+- Clarinet development environment
+- Understanding of Clarity smart contract language
+- Familiarity with OSHA machine guarding standards
+- Knowledge of commercial laundry equipment hazards
 
-### Local Testing
+### Installation
 
 ```bash
-# Check contract syntax
+# Clone the repository
+git clone <repository-url>
+
+# Navigate to project directory
+cd Commercial-laundry-osha-machine-guarding-compliance
+
+# Verify contract syntax
 clarinet check
 
-# Run test suite
+# Run tests
 clarinet test
-
-# Start local devnet
-clarinet integrate
 ```
 
-## Deployment
+### Configuration
 
-### Testnet
-```bash
-clarinet deployment generate --testnet
-clarinet deployment apply --testnet
-```
+Update `Clarinet.toml` with your deployment parameters and network settings.
 
-### Mainnet
-```bash
-clarinet deployment generate --mainnet
-clarinet deployment apply --mainnet
-```
+## Development Roadmap
 
-## Security Considerations
+- **Phase 1:** Core inspection and training certification functions
+- **Phase 2:** Hazard reporting and corrective action tracking
+- **Phase 3:** Integration with equipment maintenance systems
+- **Phase 4:** Predictive analytics for proactive hazard identification
 
-- **Data Privacy**: No PII stored on-chain, only worker IDs
-- **Access Control**: Strict role-based permissions required
-- **Audit Integrity**: Immutable logs prevent tampering
-- **Key Management**: Secure principal/wallet handling essential
+## Industry Applications
 
-## Regulatory Compliance
-
-This system supports compliance with:
-
-- **OSHA 29 CFR 1910.212**: Machine guarding requirements
-- **OSHA 29 CFR 1910.147**: Control of hazardous energy (lockout/tagout)
-- **ANSI B11 Standards**: Machine tool safety
-- **State Regulations**: Workplace safety requirements
-
-## Roadmap
-
-- [ ] Integration with lockout/tagout systems
-- [ ] Mobile app for field inspections
-- [ ] Automated training expiration alerts
-- [ ] Photo/video evidence attachment via IPFS
-- [ ] Predictive maintenance integration
+While designed for commercial laundries, this platform can be adapted for:
+- Manufacturing facilities with machinery hazards
+- Food processing plants with equipment guards
+- Warehouse operations with material handling equipment
+- Construction sites with power tool safety requirements
 
 ## Contributing
 
-Contributions welcome! Please review our contributing guidelines and submit pull requests for review.
+Contributions are welcome! Please ensure all smart contracts pass `clarinet check` and include comprehensive test coverage for safety-critical functions.
 
 ## License
 
-MIT License - see LICENSE file for details
+This project is developed for workplace safety and regulatory compliance purposes.
 
-## Support
+## Contact
 
-For questions or issues:
-- GitHub Issues: [Project Issues](https://github.com/[username]/Commercial-laundry-osha-machine-guarding-compliance/issues)
-- Email: support@example.com
-
-## Disclaimer
-
-This software is provided for informational purposes. Users are responsible for ensuring compliance with all applicable OSHA regulations, state laws, and organizational policies. Not intended as legal or regulatory advice.
+For questions, feature requests, or collaboration opportunities, please open an issue in the repository.
 
 ---
 
-**Built with Clarity on Stacks** | **Protecting Industrial Workers**
+**Note:** Machine guarding compliance directly impacts worker safety and facility liability. Ensure proper implementation, regular audits, and continuous improvement of safety protocols before production deployment.
